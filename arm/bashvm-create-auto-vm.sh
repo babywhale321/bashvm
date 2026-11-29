@@ -11,30 +11,18 @@ read -ep "Enter the amount of disk space in GB (e.g., 50): " vm_disk
 read -ep "Enter the username for the new VM (e.g., joe): " user_name
 read -ep "Enter the password for the new VM (e.g., password): " user_pass
 echo "1 = debian13"
-#echo "2 = debian12"
-#echo "3 = ubuntu22.04"
-#echo "4 = almalinux9"
+echo "2 = ubuntu24.04"
 read -ep "Enter the OS you would like (e.g., 1): " qcow2_question
 
 if [ "$qcow2_question" == 1 ];then
     qcow2_image="debian-13-generic-arm64.qcow2"
     qcow2_download="https://iso.bashvm.com/debian-13-generic-arm64.qcow2"
-    os_info="debian11"
+    os_info="debian13"
 
-#elif [ "$qcow2_question" == 2 ];then
-#    qcow2_image="debian-12-generic-arm64.qcow2"
-#    qcow2_download="https://iso.bashvm.com/debian-12-generic-arm64.qcow2"
-#    os_info="debian11"
-
-#elif [ "$qcow2_question" == 3 ];then
-#    qcow2_image="ubuntu-22.04-minimal-cloudimg-amd64.img"
-#    qcow2_download="https://cloud-images.ubuntu.com/minimal/releases/jammy/release/ubuntu-22.04-minimal-cloudimg-amd64.img"
-#    os_info="ubuntu22.04"
-
-#elif [ "$qcow2_question" == 4 ];then
-#    qcow2_image="AlmaLinux-8-GenericCloud-latest.aarch64.qcow2"
-#    qcow2_download="https://raw.repo.almalinux.org/almalinux/8/cloud/aarch64/images/AlmaLinux-8-GenericCloud-latest.aarch64.qcow2"
-#    os_info="almalinux9"
+elif [ "$qcow2_question" == 2 ];then
+    qcow2_image="noble-minimal-cloudimg-arm64.img"
+    qcow2_download="https://iso.bashvm.com/noble-minimal-cloudimg-arm64.img"
+    os_info="ubuntu24.04"
 
 else
     echo "Error: Please select a valid response."
