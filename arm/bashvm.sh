@@ -364,7 +364,6 @@ while true; do
                         fi
 
                         pool_path=$(virsh pool-dumpxml "$pool_name" | grep '<path>' | cut -d'>' -f2 | cut -d'<' -f1)
-                        cd "$pool_path"
                         
                         # Extract filename from URL
                         file_name=$(basename "$url_path")
@@ -375,7 +374,7 @@ while true; do
                             continue
                         fi
                         
-                        wget --tries=2 --timeout=10 "$url_path"
+                        wget --tries=2 --timeout=10 -P "$pool_path" "$url_path"
                         if [ ! $? == 0 ]; then
                             echo "Failed to download the file."
                             continue
@@ -383,7 +382,6 @@ while true; do
                             echo "You may need to stop and start the pool to see the new image within bashvm"
                             echo "You can check to see if the file is there at "$pool_path""
                         fi
-
                         ;;
                     
                     q)
