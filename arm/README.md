@@ -51,7 +51,7 @@ Copy the database file back into the bashvm directory
 ### bashvm-installer.sh
 The bashvm installer script installs the following packages
 
-- qemu-kvm, libvirt-daemon-system, libvirt-clients, virt-manager, qemu-utils, cloud-init, bridge-utils, net-tools, ufw, ifstat, ndppd, dnsmasq, btop, bc, sqlite3
+- qemu-kvm, libvirt-daemon-system, libvirt-clients, virt-manager, qemu-utils, cloud-init, bridge-utils, net-tools, ufw, ifstat, ndppd, dnsmasq, btop, bc, sqlite3, gnutls-bin
     
 ### Screenshots
 https://bashvm.com/screenshots.html
