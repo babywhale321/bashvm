@@ -56,6 +56,9 @@ echo ""
 apt install sqlite3 -y
 check_status $? "sqlite3"
 echo ""
+apt install gnutls-bin -y
+check_status $? "gnutls-bin"
+echo ""
 
 # Check and install dnsmasq
 dpkg --list | grep dnsmasq >> /dev/null
