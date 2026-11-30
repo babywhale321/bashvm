@@ -141,10 +141,13 @@ vm_xml="<domain type='kvm'>
   <currentMemory unit='KiB'>$((new_memory * 1024))</currentMemory>
   <vcpu>$new_vcpus</vcpu>
   <os firmware='efi'>
-    <type arch='aarch64' machine='virt'>hvm</type>
+  <type arch='aarch64' machine='virt'>hvm</type>
+  <firmware>
+    <feature enabled='no' name='secure-boot'/>
+  </firmware>
     <boot dev='hd'/>
     <boot dev='cdrom'/>
-  </os>
+    </os>
   <features>
     <acpi/>
   </features>
